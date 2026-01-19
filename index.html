@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Christmas AR — Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <video id="video" autoplay playsinline></video>
+    <canvas id="procCanvas" hidden></canvas>
+
+    <div id="overlays">
+      <img id="wreath" src="assets/wreath.svg" class="overlay" hidden>
+      <img id="starburst" src="assets/starburst.svg" class="overlay" hidden>
+      <img id="garland" src="assets/garland.svg" class="overlay" hidden>
+      <canvas id="particlesCanvas"></canvas>
+    </div>
+
+    <div id="controls">
+      <label><input type="checkbox" id="toggleWreath" checked> Wreath</label>
+      <label><input type="checkbox" id="toggleStarburst" checked> Starburst</label>
+      <label><input type="checkbox" id="toggleGarland" checked> Garland</label>
+      <label>Ceiling threshold: <input type="range" id="brightnessSlider" min="20" max="255" value="120"></label>
+      <label><input type="checkbox" id="toggleDebug"> Debug view</label>
+      <label><input type="checkbox" id="toggleRealistic"> Use realistic images (local)</label>
+      <button id="helpBtn" type="button">Help</button>
+    </div>
+
+    <canvas id="debugCanvas" hidden></canvas>
+
+    <div id="status">Loading...</div>
+    <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <div class="modal-content">
+        <h2 id="helpTitle">How to use — Christmas AR</h2>
+        <ul>
+          <li>Point the camera at a doorway to show the wreath.</li>
+          <li>Point at the ceiling for starbursts (adjust threshold if needed).</li>
+          <li>Show horizontal ceiling lines to add garland.</li>
+          <li>Use the Debug toggle to see detection overlays for tuning.</li>
+        </ul>
+        <p>Permissions: allow camera access. For mobile, use the browser's camera prompt.</p>
+        <button id="helpClose">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AR.js (included for compatibility and future extension) -->
+  <script src="https://cdn.jsdelivr.net/npm/ar.js@3.3.2/aframe/build/aframe-ar.min.js"></script>
+  <!-- OpenCV.js -->
+  <script async src="https://docs.opencv.org/4.x/opencv.js" onload="onOpenCvReady();"></script>
+  <script src="app.js"></script>
+</body>
+</html>
